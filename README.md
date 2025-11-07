@@ -1,47 +1,75 @@
 # Python-App-Deployment
 #### Successfully Deployed a Python Application Using Jenkins CI/CD Pipeline
 I’m excited to share that I’ve successfully deployed my Python application using a fully automated CI/CD pipeline built with Jenkins, integrated with GitHub, and deployed on an AWS EC2 Ubuntu Server! 🚀
+## Step 1️⃣: EC2 Instances Overview
+Below is the screenshot of my AWS EC2 dashboard showing the instances used for this project.
 
-### 🧩 Tech Stack Used:
-✅ Python – Application development
+![](./img/01.png)
+**Explanation:**
+- `jenkins` instance is used for CI/CD automation.
+- `python-app` instance hosts the deployed Python web application.
+- Both active instances are of type **t2.micro** in **us-east-1d** availability zone.
+- The status checks show both are healthy and running properly.
 
- ✅ GitHub – Source code management
+### Step 2️⃣: Update Ubuntu Packages on EC2
 
- ✅ Jenkins – CI/CD automation
+After launching the EC2 instance, the next step is to update all system packages to make sure the environment is up-to-date.
 
- ✅ AWS EC2 – Hosting & deployment
+Below is the screenshot showing the command execution inside the EC2 terminal.
 
- ✅ Linux (Ubuntu) – Server environment
+![](./img/1st.png)
+**Explanation:**
+- Logged into the EC2 instance using SSH (`ubuntu@python`).
+- Executed the command:  
+  ```bash
+  sudo apt update
 
- ✅ Shell Scripting – Automating deployment steps
+### Step 3️⃣: Create and Activate Python Virtual Environment
 
-### ⚙️ Steps I Followed :
-1️⃣ GitHub & Code Setup:
-* Pushed my Python application to a GitHub repository
-* Configured access credentials (GitHub token) for Jenkins
+After updating the system packages, the next step is to create an isolated Python environment for the project.  
+This helps to manage dependencies separately without affecting the global Python installation.
+ ![](./img/2.png)
+ **Explanation:**
+- Created a virtual environment using the command:  
+  ```bash
+  python3 -m venv myenv
+Activated the environment using:
+```bash
+source myenv/bin/activate
+```
 
-2️⃣ Jenkins CI/CD Pipeline Setup:
-* Created a Declarative Pipeline in Jenkins
-* Added the GitHub repository under “Pipeline → SCM”
-* Configured Jenkins to automatically pull the latest code from the main branch
+### Step 4️⃣: Clone the Project Repository and Run the Application
 
-3️⃣ Build & Deployment Pipeline Stages:
-* Code Checkout – Pulling the latest Python code from GitHub
-* Install Dependencies – Setting up Python virtual environment and installing required modules
-* Deployment on EC2 – Copying code to the AWS server and restarting the app
-* Logs & Verification – Ensuring smooth and error-free execution
+After setting up the environment and installing dependencies, the next step is to clone your project from GitHub and start the Python application.
 
-### ✅ What I Learned :
-✔ How Jenkins automates end-to-end deployment
 
- ✔ CI/CD concepts using Git + Jenkins + AWS
+ ![](./img/5.png)
 
- ✔ Setting up and managing Python environments on Linux
+ **Explanation:**
+- Cloned the project repository from GitHub using:
+  ```bash
+  git clone https://github.com/iamkrinjal/python-app.git
+  ````
 
- ✔ Secure SSH-based deployment on AWS EC2
 
- ✔ Real-time understanding of the DevOps workflow from code to cloud
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
 #### 📂 Linkedin: https://www.linkedin.com/in/krinjal-matekar-1bb9b4320/
 
 
