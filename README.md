@@ -45,31 +45,124 @@ After setting up the environment and installing dependencies, the next step is t
 
  ![](./img/5.png)
 
+
  **Explanation:**
 - Cloned the project repository from GitHub using:
   ```bash
   git clone https://github.com/iamkrinjal/python-app.git
   ````
 
+### 🚀 Stage 5: Install & Run App
+
+In this stage, Jenkins connects to the remote EC2 Ubuntu server and performs all the steps required to set up and run the Python application.
+
+🔧 Purpose
+
+To install the necessary dependencies, create a virtual environment, and start the Python app on the server.
+![](./img/6.png)
+
+### ⚙️ Step-by-Step Explanation
+
+#### 1. Connect to Remote Server
+ Jenkins uses the saved SSH credentials to log in to the EC2 instance securely.
+
+#### 2. Update Package List
+```bash
+sudo apt update
+`````
+Updates the list of available packages to ensure you get the latest versions.
+
+#### 3. Install Python Dependencies
+```bash
+sudo apt install -y python3-venv python3-pip
+``````
+Installs Python virtual environment (venv) and pip (Python package manager).
+
+
+
+#### 4. Create Virtual Environment
+```bash
+python3 -m venv venv
+`````
+ Creates an isolated Python environment for your application.
+
+#### 5. Activate Virtual Environment
+```bash
+
+source venv/bin/activate
+``````
+
+Activates the virtual environment to install dependencies locally.
+
+#### 6. Install Project Requirements
+```bash
+
+pip install -r requirements.txt
+``````
+Installs all dependencies listed in your requirements.txt file.
+
+#### 7.Run the Python Application
+```bash
+python3 app.py
+`````
+
+Starts your Python application.
+
+### Stage 6: Create a New Jenkins Pipeline Project
+#### 🖥️ Steps to Create the Pipeline:
+
+1. Open Jenkins Dashboard
+
+~ Go to your Jenkins URL in the browser.
+Example: http://<>:8080
+
+2. Click on “New Item” from the left sidebar.
+
+3. Enter a Project Name :
+
+~ Example: python-app-deploy
+
+4. Select “Pipeline” as the project type.
+
+~ Pipelines are used for automating build and deployment steps through a scripted Jenkinsfile.
+
+5. Click on “OK” to proceed.
+
+6. Scroll Down to the Pipeline Section → Definition: "Pipeline script from SCM"
+
+~ This option allows Jenkins to pull the Jenkinsfile directly from your GitHub repository.
+
+~Choose:
+
+i. SCM: Git
+
+ii. Repository URL: https://github.com/iamkrinjal/python-app-deployment.git
+
+iii.Branch: */main
+
+7. Save and Apply.
+![](./img/8%20(2).png)
+![](./img/8.png)
+
+### 🏁 Stage 6: Final Output – Successful Deployment
+
+Once all Jenkins pipeline stages are completed successfully, the Python application is automatically deployed on the AWS EC2 instance and becomes accessible through the web browser.
+![](./img/10.png)
+
+#### 🧠 Explanation
+
+1. Jenkins pulled the latest code from GitHub automatically.
+
+2. The CI/CD pipeline built, deployed, and run the Python app on the EC2 server.
+
+3. Webhook integration ensures any new code push in GitHub triggers Jenkins for auto-deployment.
+
+### 🎯 Result:
+The app is successfully deployed on the AWS EC2 server using a fully automated Jenkins CI/CD pipeline integrated with GitHub Webhooks.
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
- 
 #### 📂 Linkedin: https://www.linkedin.com/in/krinjal-matekar-1bb9b4320/
 
 
