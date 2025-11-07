@@ -42,7 +42,9 @@ I’m excited to share that I’ve successfully deployed my Python application u
 
  ✔ Real-time understanding of the DevOps workflow from code to cloud
 
-#### 📂 Linkedin:  www.linkedin.com/in/krinjal-matekar-1bb9b4320
+#### 📂 Linkedin: https://www.linkedin.com/in/krinjal-matekar-1bb9b4320/
+
+
  
  
 
